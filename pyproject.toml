@@ -1,0 +1,31 @@
+[build-system]
+requires = ["flit_core>=3.4,<4"]
+build-backend = "flit_core.buildapi"
+
+[project]
+name = "aiida-mpstructures"
+version = "0.1.0"
+description = "AiiDA plugin to fetch crystal structures from the Materials Project"
+requires-python = ">=3.9"
+dependencies = [
+    "aiida-core[atomic_tools]>=2.0",
+    "mp-api>=0.41",
+    "pymatgen>=2023.1",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest",
+    "pytest-aiida",
+    "pytest-mock",
+]
+
+[project.entry-points."aiida.calculations"]
+"mpstructures.fetch" = "aiida_mpstructures.calculations.fetch_lowest_ehull:fetch_lowest_ehull_structure"
+
+[project.entry-points."aiida.workflows"]
+"mpstructures.fetch_one" = "aiida_mpstructures.workflows.fetch_one:FetchMpStructureWorkChain"
+"mpstructures.fetch_many" = "aiida_mpstructures.workflows.fetch_many:FetchMpStructuresWorkChain"
+
+[project.entry-points."aiida.cmdline.data"]
+"mp" = "aiida_mpstructures.cli.mp:mp"
